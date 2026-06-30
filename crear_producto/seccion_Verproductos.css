@@ -1,0 +1,585 @@
+/* ----------------estilo general------------ */
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0; /*eliminando el margen por defecto de los elementos*/
+    box-sizing: border-box;
+}
+
+/*---------------estilo para el cuerpo----------*/
+
+body{
+    background-image:url(../imagenes/fondo.png);
+    /* usamos flex-column para que el footer pueda quedarse al fondo
+       cuando el contenido sea corto */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /*los elementos se estiran para ocupar el ancho disponible */
+    background-size: cover; /*ajustamos la imagen para que cubra toda la pantalla*/
+    background-repeat: no-repeat; /*evitamos que la imagen se repita*/
+    min-height: 100vh; /*hacemos que el cuerpo tenga al menos la altura de la pantalla*/
+}
+
+/*---------------modificando elementos de la cabecera------------*/
+/*estilo para la cabecera*/
+header{
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  background-color: rgb(162, 167, 157);
+  width: 100%;    
+  box-sizing: border-box; 
+}
+
+/*midificnado estilo para las opciones de la cabecera*/
+.opciones{
+    padding: 1em;
+    display: flex;
+    gap: 2em;
+    margin-left: auto; /* empuja las opciones hacia la derecha */
+}
+
+/*redimensionar el logo de la caja*/
+.cajaLogo{
+    width: 6rem; /* ancho relativo para responsividad */
+    max-width: 100px; /* límite de tamaño */ 
+    height: auto; /* altura automática para mantener la proporción */
+    background-color: rgb(162, 167, 157);
+}
+
+#logo_principal{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+        cursor: pointer;
+}
+
+/*------------------MODIFICACION DEL CUERPO ------------------------*/
+.cuerpo{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0;
+    gap: 2em;
+}
+/*estilo a la linea para separar el head del cuerpo */
+.linea_separadora{
+    border: none;
+    height: 1px;
+    background-color: #2f2d2e;
+
+}
+/*---------------MODIFICACION DEL DIV IZQUIERDO---------------*/
+.div_izquierdo{
+    background-color: rgb(162, 167, 157);
+    padding: 3em 1.5em; /* 2.5em → arriba y abajo , 1.5em → izquierda y derecha*/
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    gap: 20px;
+
+    min-height: 100vh;
+    height: auto;
+    box-sizing: border-box;
+}
+/*--------modificacion del nombre del inventario--------*/
+.nombre_inventario{
+    display: flex;
+    text-align: center; /*alinea el texto en el centro*/
+    position: relative;
+    top: -1em;
+
+}
+.nombre_inventario p {
+  font-size: 35px;       /* tamaño grande */
+  word-wrap: break-word; /* permite cortar palabras largas */
+  overflow-wrap: break-word; /* estándar moderno */
+  white-space: normal;   /* asegura que el texto pueda saltar de línea */
+
+  max-width: 320px; /*cuando llegue a 300px , el texto hace un salto de linea*/
+
+  font-weight: bold;
+}
+
+/*-------dandole estilo al icono------*/
+.icono_nombre_inventario{
+    background-color: blueviolet;
+    padding: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    top: -1em;
+
+}
+.icono_nombre_inventario i{
+    color: black;
+    font-size: 50px;
+    line-height: 1;
+}
+
+/*--------MODIFICACION DEl DIV DE OPCIONES: "DIV_OPCIONES"*/
+.div_opciones{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    position: relative;
+    top: -1em;
+
+}
+.agregar_producto , .resumen , .productos  , .eliminar_inventario , .regresar_menu{
+    background-color: #2f2d2e;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    color: white;
+
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 260px; /*ancho fijo */
+    height: 60px; /*alto fijo */
+    transition: 0.3s ease;
+    cursor: pointer;
+
+}
+
+.agregar_producto:hover , .resumen:hover ,.productos:hover, .eliminar_inventario:hover , .regresar_menu:hover{
+    background-color: #554e4e;
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*agregando una sombra al pasar el mouse*/
+}
+
+/*colocando color de fondo a los iconos de las opciones*/
+/*----- para la opcion resumen -------*/
+.resumen{ align-items: center; gap: 13px; }
+.resumen p{font-size: 16px;}
+.icono_casa{
+    background-color: blueviolet;
+    padding: 10px;
+    border-radius: 50%;
+
+    display: flex;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+}
+.icono_casa i{ font-size: 26px; color: black; }
+
+/*----- para la opcion productos -------*/
+.productos{ align-items: center; gap: 13px; }
+.productos p{ font-size: 16px; }
+.icono_caja_productos{
+    background-color: blueviolet;
+    padding: 10px;
+    border-radius: 50%;
+
+    display: flex;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+}
+.icono_caja_productos i{ font-size: 26px; color: black; }
+
+
+/*----- para la opcion eliminar inventario -------*/
+.eliminar_inventario{ align-items: center; gap: 13px; }
+.eliminar_inventario p{ font-size: 16px; }
+.icono_basura{
+    background-color: blueviolet;
+    padding: 10px;
+    border-radius: 50%;
+
+    display: flex;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+}
+.icono_basura i{ font-size: 26px; color: black; }
+
+/*----- para la opcion regresar al menu-------*/
+.regresar_menu{ align-items: center; gap: 13px; }
+.regresar_menu p{ font-size: 16px; }
+.icono_regresar{
+    background-color: blueviolet;
+    padding: 10px;
+    border-radius: 50%;
+
+    display: flex;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+}
+.icono_regresar i{ font-size: 26px; color: black; }
+
+
+/*-------------Modificando el formulario-------------------*/
+
+.formulario_contenedor{
+    width: 100%;
+
+}
+.titulo_seccion{
+    display: flex;
+    justify-content: center;
+    padding-top: 1.5em;
+}
+.titulo_seccion h2{
+    font-size: 30px;
+}
+.formulario_producto{
+    display: flex;
+    justify-content: center;
+    padding: 35px;
+    height: 80vh;
+    padding-top: 20px;
+}
+
+/*--------modificacion del logo----------*/
+
+/*modificando tamaño de la imagen*/
+.fantasmaLogo{
+    width: 75px;
+    height: auto;
+}
+/*modificando su fondo y border*/
+legend{
+    text-align: center;
+    background-color: #2f2d2e;
+    border-radius: 50%;
+}
+
+fieldset{
+    background-color:#2f2d2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    border-radius: 10px;
+    width: 50%;
+    height: 450px;
+
+}
+
+
+.contenedor_datos{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    height: 350px;
+}
+.info_producto{
+    display: flex;
+    flex-direction: column;
+    gap: 13px   ;
+    width: 100%;
+    padding: 30px;
+}
+label{
+    color: white;
+}
+input{
+    height: 20px;
+    border-radius: 8px;
+    border: none;
+}
+input:focus {
+  outline: none;                 /* quita el borde negro */
+  border: 1px solid #363f39;     /* borde verde al enfocar */
+  box-shadow: 0 0 5px #ffffff;   /* efecto suave */
+}
+
+.botones_producto{
+
+    display: flex;
+    gap: 5em;
+    width: 100%;
+    justify-content: center;
+}
+button{
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    width: 25%;
+    height: 26px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+button:hover{
+    background-color: #664c4c;
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2); /*agregando una sombra al pasar el mouse*/
+}
+
+
+
+  /*---------------------PANEL DERECHO: LISTADO DE PRODUCTOS (div_derecho_productos)--------------*/
+.div_derecho_productos{
+    width: 100%;
+    padding: 2em 2.5em;
+}
+
+.titulo_seccion_productos{
+    display: flex;
+    justify-content: center;
+    padding-top: 0.5em;
+    margin-bottom: 1.5em;
+}
+.titulo_seccion_productos h2{
+    font-size: 50px;
+    font-weight: bold;
+}
+
+/*------------------hacemos uso de un display grid -------------------------*/
+/*cuadricula que organiza las tarjetas de producto*/
+.cuadricula_productos{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    column-gap: 80px;
+    row-gap: 24px;
+}
+
+/*tarjeta individual de producto*/
+.tarjeta_producto{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: white;
+    transition: 0.3s ease;
+}
+.tarjeta_producto:hover{
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+}
+
+.info_tarjeta_producto{ /*es el color general que quiero*/
+    background-color: #343333;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 10px;
+    padding: 10px;
+    height: 160px;
+}
+/*---estilo para el titulo del nombre del producto-----*/
+.encabezado_tarjeta_producto{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.encabezado_tarjeta_producto h3{
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/*--------contenedor del stock y del precio-----------*/
+.dato_stock_precio{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+}
+.dato_stock_producto , .dato_precio_producto{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.contenedor_stock , .contenedor_precio{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #595858;
+    border-radius: 8px;
+    width: 60px;
+    height: 22px;
+}
+/*estilo al texto categoria*/
+.etiqueta_dato_producto{
+    font-size: 11px;
+    font-weight:bold;
+    color: white;
+}
+
+
+
+/*la categoria ocupa todo el ancho disponible debajo de stock y precio*/
+.dato_categoria_producto{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 5px;
+
+}
+.contenedor_categoria{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #5a5959;
+    border-radius: 10px;
+    width: 67px;
+    height: 23px;
+}
+
+
+/*estilo al texto del elemento de categoria*/
+.valor_dato_producto{
+    font-size: 13px;
+    color: white;
+}
+
+
+/*-------botones de accion dentro de la tarjeta------------*/
+.botones_tarjeta_producto{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.boton_eliminar_producto, .boton_editar_producto{
+    background-color: black;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    width: 60%;
+    font-size: 13px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.boton_eliminar_producto:hover, .boton_editar_producto:hover{
+    background-color: #664c4c;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+}
+
+/*responsividad de la cuadricula para pantallas mas pequeñas*/
+@media (max-width: 1024px){
+    .cuerpo{
+        flex-direction: column;
+        gap: 1.2em;
+    }
+
+    .div_izquierdo{
+        max-width: 100%;
+        min-height: auto;
+        padding: 2em 1em;
+    }
+
+    .div_opciones{
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .agregar_producto, .resumen, .productos, .eliminar_inventario, .regresar_menu{
+        width: 220px;
+    }
+
+    .div_derecho_productos{
+        padding: 1em 1em 2em;
+    }
+
+    .titulo_seccion_productos h2{
+        font-size: 36px;
+    }
+
+    .cuadricula_productos{
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+        column-gap: 30px;
+    }
+}
+
+@media (max-width: 600px){
+    header{
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 0.7em 1em;
+    }
+
+    .opciones{
+        margin-left: 0;
+        gap: 0.8em;
+    }
+
+    .div_izquierdo{
+        padding: 1.5em 1em;
+    }
+
+    .nombre_inventario p{
+        font-size: 24px;
+    }
+
+    .div_opciones{
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .agregar_producto, .resumen, .productos, .eliminar_inventario, .regresar_menu {
+        width: 70%;
+        justify-content: center;
+    }
+    .icono_casa{
+        position: relative;
+        left: -28px;
+    }
+    .resumen p{
+        position: relative;
+        left: -27px;
+    }
+    .icono_caja_productos{
+        position: relative;
+        left: -26px;
+    }
+    .productos p{
+        position: relative;
+        left: -25px;
+    }
+    .icono_basura{
+        position: relative;
+        right: -3px;
+    }
+    .div_derecho_productos{
+        padding: 1em 3.5em 1.5em;
+    }
+
+    .titulo_seccion_productos h2{
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .cuadricula_productos{
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .info_tarjeta_producto{
+        height: auto;
+    }
+
+    .botones_tarjeta_producto{
+        flex-direction: row;
+        gap: 2em;
+    }
+
+    .boton_eliminar_producto, .boton_editar_producto{
+        width: 100%;
+    }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seccion para ver los productos</title>
+    <link rel="stylesheet" href="seccion_Verproductos.css">
+    <!--importacion externa para usar el icono user-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!------------cabecera--------------->
+    <header>
+        <div id="logo_principal">
+            <!--logo de la pagina-->
+            <img src="/imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+
+            <!--titulo de la pagina-->
+            <div class="InventarioFacil">
+                <h1>Inventario Facil</h1>
+            </div>
+        </div>
+
+        <!--elementos de la cabecera-->
+        <div class="opciones">
+            <!--creando el logo de usuario-->
+            <div class="iconoUser">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <!--creando el menu hamburguesa-->
+            <div class="menu-hamburguesa" id="menu-toggle">
+                <span>&#9776;</span>
+            </div>
+        </div>
+    </header>
+
+    <!----------------CUERPO------------------------>
+    <hr class="linea_separadora">
+
+    <div class="cuerpo">
+        <!-----------------------DIV PAR EL PANEL IZQUIERDO----------------------------->
+        <div class="div_izquierdo">
+            <!--div titulo-->
+            <div class="nombre_inventario">
+                <p>Inventario de tecnologia</p>
+            </div>
+            <div class="icono_nombre_inventario">
+                <i class="fa-solid fa-cube"></i>
+            </div>
+            <!-- div para contener las opciones-->
+            <div class="div_opciones">
+                <div class="agregar_producto" id="agregar_producto">
+                    <p> + Agregar producto</p>
+                </div>
+                <!-- opcion de resumen -->
+                <div class="resumen" id="resumen">
+                    <div class="icono_casa">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <p>Resumen</p>
+                </div>
+
+                <!--opcion de productos-->
+                <div class="productos" id="productos">
+                    <div class="icono_caja_productos">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <p>Productos</p>
+                </div>
+
+                <!--opcion para eliminar inventario-->
+                <div class="eliminar_inventario" id="eliminar_inventario">
+                    <div class="icono_basura">
+                        <i class="fa-solid fa-trash"></i>
+                    </div>
+                    <p>Eliminar Inventario</p>
+                </div>
+
+                 <!--opcion para regresar al menu-->
+                <div class="regresar_menu" id="regresar_menu">
+                    <div class="icono_regresar">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </div>
+                    <p>Regresar al menu</p>
+                </div>
+
+            </div>
+        </div>
+        <!-------------panel derecho con la lista de productos----------------->
+        <div class="div_derecho_productos">
+            <div class="titulo_seccion_productos">
+                <h2>Productos</h2>
+            </div>
+
+            <!-- contenedor en cuadricula para las tarjetas de producto -->
+            <div class="cuadricula_productos">
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+                <!-- tarjeta de producto -->
+                <div class="tarjeta_producto">
+                    <div class="info_tarjeta_producto">
+                        <div class="encabezado_tarjeta_producto">
+                            <h3>Monitor</h3>
+                        </div>
+                        <div class="dato_stock_precio">
+                            <div class="dato_stock_producto">
+                                <div class="contenedor_stock">
+                                    <span class="etiqueta_dato_producto">Stock</span>
+                                </div>
+                                <span class="valor_dato_producto">10</span>
+                            </div>
+                            <div class="dato_precio_producto">
+                                <div class="contenedor_precio">
+                                    <span class="etiqueta_dato_producto">Precio</span>
+                                </div>
+                                <span class="valor_dato_producto">$ 200</span>
+                            </div>
+                        </div>
+                        <div class="dato_categoria_producto">
+                            <div class="contenedor_categoria">
+                                <span class="etiqueta_dato_producto">Categoria</span>
+                            </div>
+                            <span class="valor_dato_producto">Monitores</span>
+                        </div>
+                    </div>
+                    <div class="botones_tarjeta_producto">
+                        <Button type="button" class="boton_eliminar_producto">Eliminar</Button>
+                        <Button type="button" class="boton_editar_producto">Editar</Button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<script src="LocalStorage.js"></script>
+    <script src="botones_opciones.js"></script>
+</body>
+
+</html>

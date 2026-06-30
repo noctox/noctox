@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>seccion Resumen</title>
+    <link rel="stylesheet" href="seccion_resumen.css">
+    <!--importacion externa para usar el icono user-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!------------cabecera--------------->
+    <header>
+        <div id="logo_principal">
+            <!--logo de la pagina-->
+            <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+
+            <!--titulo de la pagina-->
+            <div class="InventarioFacil">
+                <h1>Inventario Facil</h1>
+            </div>
+        </div>
+
+        <!--elementos de la cabecera-->
+        <div class="opciones">
+            <!--creando el logo de usuario-->
+            <div class="iconoUser">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <!--creando el menu hamburguesa-->
+            <div class="menu-hamburguesa" id="menu-toggle">
+                <span>&#9776;</span>
+            </div>
+        </div>
+    </header>
+
+    <!----------------CUERPO------------------------>
+    <hr class="linea_separadora">
+
+    <div class="cuerpo">
+        <!-----------------------DIV PAR EL PANEL IZQUIERDO----------------------------->
+        <div class="div_izquierdo">
+            <!--div titulo-->
+            <div class="nombre_inventario">
+                <p>Inventario de tecnologia</p>
+            </div>
+            <div class="icono_nombre_inventario">
+                <i class="fa-solid fa-cube"></i>
+            </div>
+            <!-- div para contener las opciones-->
+            <div class="div_opciones">
+                <div class="agregar_producto" id="agregar_producto">
+                    <p> + Agregar producto</p>
+                </div>
+                <!-- opcion de resumen -->
+                <div class="resumen" id="resumen">
+                    <div class="icono_casa">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <p>Resumen</p>
+                </div>
+
+                <!--opcion de productos-->
+                <div class="productos" id="productos">
+                    <div class="icono_caja_productos">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <p>Productos</p>
+                </div>
+
+                <!--opcion para eliminar inventario-->
+                <div class="eliminar_inventario" id="eliminar_inventario">
+                    <div class="icono_basura">
+                        <i class="fa-solid fa-trash"></i>
+                    </div>
+                    <p>Eliminar Inventario</p>
+                </div>
+
+                 <!--opcion para regresar al menu-->
+                <div class="regresar_menu" id="regresar_menu">
+                    <div class="icono_regresar">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </div>
+                    <p>Regresar al menu</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!---------------------------DIV PARA EL PANEL DERECHO---------------------->
+        <div class="div_derecho">
+            <!-----------TITULO RESUMEN------->
+            <div class="resumen_titulo">
+                <p>Resumen</p>
+            </div>
+
+            <!-- APARTADO DE INFORMACION DE LOS PRODUCTOS , RESUMEN -->
+            <div class="resumen_productos">
+                <!-----total productos resumen ----->
+                <div class="total_productos">
+                    <!-- icono de caja -->
+                    <div class="contenedor_icono_caja">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <div class="descripcion_productos">
+                        <p>Total de productos</p>
+                        <p id="cantidad_productos">24</p>
+                        productos registrados
+                    </div>
+                </div>
+
+                <!------valor total del inventario-------->
+                <div class="valor_total_inventario">
+                    <!-- icono de dolar -->
+                    <div class="contenedor_icono_dolar">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div class="descripcion_total_inventario">
+                        <p>valor total del inventario</p>
+                        <p id="total_inventario">$350.20</p>
+                        <p>valor aproximado</p>
+                    </div>
+                </div>
+
+                <!-- stock bajo-->
+                <div class="stock_bajo">
+                    <!-- icono de alerta -->
+                    <div class="contenedor_icono_alerta">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="descripcion_stock_bajo">
+                        <p>Stock bajo</p>
+                        <p id="stock_producto">3</p>
+                        <p>productos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- apartado para ver los productos recientes -->
+            <div class="productos_recientes">
+                <p>productos recientes</p>
+                <table class="tabla_productos">
+                    <!-- nombre para las columnas de las tablas-->
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+                    <!-- datos para las filas de las tablas-->
+                    <tbody>
+                        <tr>
+                            <td>Mouse Inalámbrico</td>
+                            <td>Periféricos</td>
+                            <td>8</td>
+                            <td>$10.50</td>
+                        </tr>
+                        <tr>
+                            <td>Monitor 24'</td>
+                            <td>Monitores</td>
+                            <td>5</td>
+                            <td>$50.20</td>
+                        </tr>
+                        <tr>
+                            <td>Silla Gamer</td>
+                            <td>Gamer</td>
+                            <td>2</td>
+                            <td>$120.55</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="LocalStorage.js"></script>
+    <script src="botones_opciones.js"></script>
+</body>
+
+</html>

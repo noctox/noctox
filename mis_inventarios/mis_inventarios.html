@@ -12,12 +12,14 @@
 <body>
     <!------------cabecera--------------->
     <header>
-        <!--logo de la pagina-->
-        <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
+        <div id="logo_principal">
+            <!--logo de la pagina-->
+            <img src="../imagenes/cajaIcono.png" alt="cajaLogo" class="cajaLogo">
 
-        <!--titulo de la pagina-->
-        <div class="InventarioFacil">
-            <h1>Inventario Facil</h1>
+            <!--titulo de la pagina-->
+            <div class="InventarioFacil">
+                <h1>Inventario Facil</h1>
+            </div>
         </div>
 
         <!--elementos de la cabecera-->
@@ -40,93 +42,12 @@
     </div>
 
     <!--creacion de un main para poer -->
-    <section class="inventarios">
-        <!--- creacion del primer inventario--->
-        <div class="card1">
-            <div class="info">
-                <h3>Vista previa</h3>
-                <p>Asi se vera tu inventario</p>
-            </div>
-
-            <div class="icono_previo" id="icono_previo">
-                <!--ico del inventario-->
-                <i class="fa-solid fa-cart-shopping"></i>
-            </div>
-
-            <div class="nombre_inventario">
-                <p>Nombre del inventario: </p>
-            </div>
-            <p id="texto_previo">Nuevo Inventario</p>
-
-            <div class="nombre_categoria"> Categoria </div>
-            <p id="texto_previo">nueva categoria</p>
-
-            <div class="fecha_creacion">
-                <h4>Fecha de creación</h4>
-            </div>
-            <p id="texto_previo">dia / mes / año</p>
-
-            <button type="button" id="ingresar_inventario">Ingresar</button>
-
-        </div>
-
-        <div class="card2">
-            <div class="info">
-                <h3>Vista previa</h3>
-                <p>Asi se vera tu inventario</p>
-            </div>
-
-            <div class="icono_previo" id="icono_previo">
-                <!--ico del inventario-->
-                <i class="fa-solid fa-box"></i>
-            </div>
-
-            <div class="nombre_inventario">
-                <p>Nombre del inventario: </p>
-            </div>
-            <p id="texto_previo">Nuevo Inventario</p>
-
-            <div class="nombre_categoria"> Categoria </div>
-            <p id="texto_previo">nueva categoria</p>
-
-            <div class="fecha_creacion">
-                <h4>Fecha de creación</h4>
-            </div>
-            <p id="texto_previo">dia / mes / año</p>
-
-            <button type="button" id="ingresar_inventario">Ingresar</button>
-        </div>
-
-        <div class="card3">
-            <div class="info">
-                <h3>Vista previa</h3>
-                <p>Asi se vera tu inventario</p>
-            </div>
-
-            <div class="icono_previo" id="icono_previo">
-                <!--ico del inventario-->
-               <i class="fa-solid fa-tag"></i>
-            </div>
-
-            <div class="nombre_inventario">
-                <p>Nombre del inventario: </p>
-            </div>
-            <p id="texto_previo">Nuevo Inventario</p>
-
-            <div class="nombre_categoria"> Categoria </div>
-            <p id="texto_previo">nueva categoria</p>
-
-            <div class="fecha_creacion">
-                <h4>Fecha de creación</h4>
-            </div>
-            <p id="texto_previo">dia / mes / año</p>
-
-            <button type="button" id="ingresar_inventario">Ingresar</button>
-        </div>
-
+    <section class="inventarios" id="mis_inventarios">
+        
     </section>
 
-
+    <script src="Recuperar_inventario_LocalStorage.js"></script>
+    <script src="regresar_al_menu.js"></script>
 </body>
 
 </html>

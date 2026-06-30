@@ -17,32 +17,109 @@ body{
     min-height: 100vh; /*hacemos que el cuerpo tenga al menos la altura de la pantalla*/
 }
 
-/*-----------MODIFICACION EN EL HEADER---------------------*/
-/*modificacion para los elemenetos del header*/
-header{
-    gap: 1em; 
+/*---------------modificando elementos de la cabecera------------*/
+/*estilo para la cabecera*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     background-color: rgb(162, 167, 157);
     width: 100%;
-    box-sizing: border-box; 
-    /*activando el modo flex*/
-    display: flex;
-    align-items: center; 
+
 }
+
+#logo_principal {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    cursor: pointer;
+}
+
 /*redimensionar el logo de la caja*/
-.cajaLogo{
-    width: 8rem;
-    max-width: 100px; /* límite en pantallas grandes */
+.cajaLogo {
+    width: 6rem;
+    /* ancho relativo para responsividad */
+    max-width: 100px;
+    /* límite de tamaño */
     height: auto;
+    /* altura automática para mantener la proporción */
+    background-color: rgb(162, 167, 157);
 }
 
-/*modificacion para los iconos del header*/
-.opciones{
+/*midificnado estilo para las opciones de la cabecera*/
+.iconoUser{
     display: flex;
-    gap: 1.5em; /*espacio entre los iconos*/
-    flex-direction: row; /*organizando los iconos en fila*/
-    margin-left: auto; /*empuja los iconos hacia la derecha*/
-    padding: 1em; /*agregando un poco de espacio alrededor de los iconos*/
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(0, 0, 0);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
 
+    cursor: pointer;
+    transition: 0.3s ease;
+
+}
+.iconoUser i{
+    color: white;
+}
+.iconoUser:hover{
+    box-shadow: 0 0 20px #ffffff; 
+}
+.info_usuario{
+    display: none;
+    position:fixed;
+    top: 100px;
+    right: 2px;
+    width: 200px;
+    height: 230px;
+    background-color: #393737;
+    color: white;
+    padding: 1em;
+    border-radius: 10px;
+}
+.info_usuario.active{
+    display: flex;
+    text-align: center;
+}
+.opciones {
+    margin: 5px;
+    padding: 1em;
+    display: flex;
+    gap: 2em;
+    /* empuja las opciones hacia la derecha */
+}
+
+/*estilo para las litas*/
+.menu_navegacion ul{
+    display: flex;
+    gap: 20px;
+    list-style: none;
+
+    font-weight: bold;
+    margin-top: 3px;
+}
+.text{
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+.text:hover{
+    color: white;
+}
+
+
+/*escondiendo el menu amburguesa*/
+.menu_hamburguesa{
+    display: none;
+    cursor: pointer;;
+}
+.menu_hamburguesa span{
+    font-size: 20px;
+    font-weight: bold;
 }
 
 
@@ -56,7 +133,7 @@ header{
 }
 /*estilos para el panel izquierdo*/
 .panel_izquierdo{
-    background-color: rgb(162, 167, 157);
+    background-color: #4a494a;
     padding: 3em;
     border-radius: 20px;
     width: 90%; /*el panel izquierdo ocupa todo el ancho disponible*/
@@ -71,11 +148,14 @@ header{
 }
 /*dandole estilo al titulo del formulario*/
 .legend_titulo{
+    color: white;
     font-size: 1.5em;
     font-weight: bold;
     text-align: center;
 }
-
+label{
+    color: white;
+}
 /*negrita a las letras del fomrulario */
 fieldset Label{
     font-weight: bold;
@@ -139,9 +219,9 @@ option{
     display: none; /*quitamos los marcadores por defecto*/
 }
 /*-----dando los colores-------*/
-.color_gris { 
-    background-color: #A2A79D; 
-    border: #646262 solid;
+.color_amarillo { 
+    background-color: #e4e130; 
+    border: #817f24 solid;
 }
 .color_azul { 
     background-color: #007bff; 
@@ -235,30 +315,73 @@ option{
 }
 /*ajustando el icono al centro*/
 .icono_previo{
+    width: 120px; /*ancho fijo */
+    height: 120px; /*alto fijo */
+
     display: flex;
     justify-content: center;
-    padding: 1em;
+    align-items: center;
+
+    padding: 3em;
+    background-color: #2f2d2e;
+    border-radius: 50%;
+    margin: auto;
 
 }
 /*dandole un tamaño al icono*/
+
 .icono_previo i{
-    font-size: 13em;
+    color: white;
+    font-size: 60px;
+    line-height: 1;
 }
 /*alineando el contenido*/
-.nombre_inventario , .nombre_categoria , .fecha_creacion{
+.nombre_inventario , .titulo_nombre , .nombre_categoria , .fecha_creacion{
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3em;
-    font-weight: bold;
+}
+/*poniendole fondo y color a los nombres categoria e inventario*/
+.nombre_inventario , .nombre_categoria{
+    background-color: #2f2d2e;
+    margin: auto;
+    padding: 7px;
+    border-radius: 10px;
+    font-size: 12px;
 }
 
+.nombre_inventario p , .nombre_categoria p{
+    color: white;
+}
+.nombre_categoria{
+    font-size: 12px;
+    gap: 10px;
+}
+.nombre_categoria i{
+    color: white;
+}
+.fecha_creacion{
+    background-color: #2f2d2e;
+    flex-direction: column;
+    margin: auto;
+    padding: 12px;
+    border-radius: 10px;
+    width: 40%;
+    gap: 5px;
+}
+.fecha_creacion h3 , .fecha_creacion p{
+    color: white;
+}
+.fecha_creacion p{
+    font-size: 15px;
+}
 
 /*modificando los parrafos*/
 #texto_previo{
     display: flex;
     justify-content: center;
-    font-size: 1.2em;
+    font-size: 30px;
+    line-height: 1.2;
 }
 
 /*modificando el estilo del boton */
@@ -271,23 +394,22 @@ option{
     border: none;
     background-color: #1f2021;
     color: white;
-    width: 30%;
+    width: 35%;
     transition: 0.3s ease;
     cursor: pointer;
 }
 /*efecto para el boton de regresar al menu  con hover*/
 #regresar_menu:hover{
     color: black;
-    font-weight: bold;
     background-color: #969393;
     transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /*agregando una sombra al pasar el mouse*/
-
 }
 
 
 /*PONIENDO media queries para que se adapte a diferentes tamaños de pantalla*/
 @media (max-width: 1024px){
+
     .paneles{
         flex-direction: column; /*organizando los paneles en columna*/
         gap: 2em; /*reduciendo el espacio entre los paneles*/
@@ -295,19 +417,58 @@ option{
     .panel_izquierdo , .panel_derecho{
         width: 100%; /*haciendo que ambos paneles ocupen el 100% del ancho disponible*/
     }
+
+    /*----nuevo-----*/
+    .opciones{
+        gap: 1em;
+    }
+    /*ocultamos la lista de opciones*/
+    .menu_navegacion ul{
+        display: none;
+        flex-direction: column;
+        position:fixed;
+        top: 90px;
+        right: 0;
+        width: 150px;
+        background:#393737;
+        border-radius: 10px;
+        padding: 10px;
+        align-items: center;
+    }
+
+    .menu_navegacion ul.active{
+        display: flex;
+    }
+
+    /*mostramos el menu hamburguesa*/
+    .menu_hamburguesa{
+        display: block;
+    }
+
+
 }
 
 /*media queries para dispositivos móviles*/
 @media (max-width: 600px){
     /*--------------ajustando la cabecera-----------------------*/
     header{
-        flex-direction: column; /*organizando los elementos del header en columna*/
+        flex-direction: row; /*organizando los elementos del header en columna*/
         align-items: center; /*centrando los elementos del header*/
 
-        padding: 1em; /*agregando más espacio alrededor de los elementos del header*/
+        padding: 5px; /*agregando más espacio alrededor de los elementos del header*/
     }
+    .text{
+        color: white;
+    }
+    .text:hover{
+        color: rgb(158, 38, 38);
+    }
+    .InventarioFacil h1{
+        font-size: 20px;
+    }
+
     .cajaLogo{
-        width: 5.5rem; /*reduciendo el tamaño del logo para pantallas pequeñas*/
+        width: 4rem; /*reduciendo el tamaño del logo para pantallas pequeñas*/
     }
 
     /*--------------ajustando el cuerpo-----------------------*/
@@ -365,7 +526,7 @@ option{
         padding: 2em; /*reduciendo el espacio alrededor de los elementos del panel derecho*/
     }
     .icono_previo i{
-        font-size: 8em;
+        font-size: 3em;
     }
     #regresar_menu{
         width: 50%; /*haciendo que el boton ocupe el 50% del ancho disponible*/

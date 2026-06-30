@@ -47,14 +47,28 @@ header{
 }
 
 
+#logo_principal{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+        cursor: pointer;
+}
+
+
 /*----------------modificando el cuerpo del formulario-------------------*/
 
-/*modificacion del titulo*/
+
 .titulo{
-    text-align: center;
+    display: flex;
+    justify-content: center;
     margin-top: 2em;
-    font-size: 1.5em;
+    font-size: 25px;
 }
+
+
+
 
 /*modificacion para el contenedor de los inventarios*/
 .inventarios{
@@ -62,38 +76,127 @@ header{
     grid-template-columns: repeat(3 , 1fr); 
     gap: 2em; /* espacio entre los inventarios */
     justify-content: center; /* centra los inventarios horizontalmente */
+    align-items: center;
     padding: 2em;
+    margin-left: 5em;
 }
 
+
+.card{
+    background-color: rgb(162, 167, 157);
+    padding: 1em;
+    border-radius: 20px;
+    width: 80%; /*el panel derecho ocupa todo el ancho disponible*/
+
+    display: flex; /*haciendo que el panel derecho sea flexible para organizar su contenido*/
+    flex-direction: column; /*organizando el contenido en columna*/
+    gap: 1.5em; /*espacio entre los elementos */
+
+    transition: 0.3s ease;
+    cursor: pointer;
+
+}
+.card:hover{
+    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
+    box-shadow: 0 22px 30px rgba(0, 0, 0, 0.2); /*agregando una sombra al pasar el mouse*/
+
+}
+
+/*dandole estilo al titulo y a la descripcion del titulo*/
 .info{
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 1em;
+    font-size: 1.5em;
+    font-weight: bold;
 }
-.info h3{
+/*ajustando el icono al centro*/
+.icono_previo{
+    width: 120px; /*ancho fijo */
+    height: 120px; /*alto fijo */
+
     display: flex;
     justify-content: center;
-
-}
-/*modificacion para las tarjetas de los inventarios*/
-.card1 , .card2 , .card3{
-    background-color: rgb(162, 167, 157);
-    padding: 1em;
-    border-radius: 30px;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 2em;
-    width: 90%;
-    cursor: pointer;
-    transition: transform 0.2s; /* transición suave para el efecto hover */
+
+    padding: 3em;
+    background-color: #2f2d2e;
+    border-radius: 50%;
+    margin: auto;
+
+}
+/*dandole un tamaño al icono*/
+
+.icono_previo i{
+    color: white;
+    font-size: 60px;
+    line-height: 1;
+}
+/*alineando el contenido*/
+.nombre_inventario , .titulo_nombre , .nombre_categoria , .fecha_creacion{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/*poniendole fondo y color a los nombres categoria e inventario*/
+.nombre_inventario , .nombre_categoria{
+    background-color: #2f2d2e;
+    margin: auto;
+    padding: 7px;
+    border-radius: 10px;
+    font-size: 12px;
 }
 
-/*efecto hover para las tarjetas*/
-.card1:hover , .card2:hover , .card3:hover{
-    transform: scale(1.05);
-    /*sgregamos una sombra*/
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+.nombre_inventario p , .nombre_categoria p{
+    color: rgb(255, 255, 255);
+}
+.nombre_categoria{
+    font-size: 12px;
+    gap: 10px;
+}
+.nombre_categoria i{
+    color: white;
+}
+.fecha_creacion{
+    background-color: #2f2d2e;
+    flex-direction: column;
+    margin: auto;
+    padding: 12px;
+    border-radius: 10px;
+    width: 60%;
+    gap: 5px;
+}
+
+.fecha_creacion p{
+    font-size: 15px;
+    color: rgb(255, 255, 255);
+}
+
+/*modificando los parrafos*/
+#texto_previo{
+    display: flex;
+    justify-content: center;
+    font-size: 30px;
+    line-height: 1.2;
+}
+.titulo_nombre{
+    text-align: center;
+}
+
+/*modificando el estilo del boton */
+#regresar_menu{
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    padding: 1em;
+    border-radius: 10px;
+    border: none;
+    background-color: #1f2021;
+    color: white;
+    width: 50%;
+    transition: 0.3s ease;
+    cursor: pointer;
 }
 
 
@@ -110,33 +213,127 @@ header{
 }
 
 /*aplicamos la animación a las tarjetas de los inventarios*/
-.card1 , .card2 , .card3{
+.card{
     animation: aparecerDesdeAbajo 0.8s ease-out; /* aplicamos la animación con una duración de 0.5 segundos y una función de tiempo de ease-out para un efecto suave */
 }
 /*efecto para el titulo */
 .titulo{
     animation: aparecerDesdeIzquierda 1s ease-out; /* aplicamos la animación con una duración de 1 segundo y una función de tiempo de ease-out para un efecto suave */
 }
-/*agrandando el icono*/
-.card1 i , .card2 i , .card3 i{
-    font-size: 6em;
+
+/* --------- Media queries para responsividad --------- */
+@media (max-width: 1024px) {
+    .titulo {
+        margin-top: 1.5em;
+        font-size: 22px;
+    }
+
+    .inventarios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5em;
+        padding: 1.5em;
+        margin-left: 0;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .icono_previo {
+        width: 100px;
+        height: 100px;
+        padding: 2em;
+    }
+
+    .icono_previo i {
+        font-size: 48px;
+    }
+
+    #regresar_menu {
+        width: 70%;
+    }
 }
 
-/*dandole estilo a los botones de los cards*/
-button{
-    background-color: #2f2f2f;
-    color: white;
-    padding: 1em;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    transition: transform 0.2s; /* transición suave para el efecto hover */
-    width: 50%;
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 0.75em 1em;
+    }
+
+    #logo_principal {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .opciones {
+        width: 100%;
+        justify-content: flex-end;
+        margin-left: 0;
+        padding-top: 0.5em;
+    }
+
+    .cajaLogo {
+        width: 4.5rem;
+    }
+
+    .titulo {
+        margin-top: 1em;
+        font-size: 20px;
+    }
+
+    .inventarios {
+        grid-template-columns: 1fr;
+        gap: 1em;
+        padding: 1em;
+        margin-left: 0;
+    }
+
+    .card {
+        width: 100%;
+        padding: 0.9em;
+        gap: 1em;
+        border-radius: 15px;
+    }
+
+    .info {
+        font-size: 1.2em;
+        gap: 0.8em;
+    }
+
+    .icono_previo {
+        width: 80px;
+        height: 80px;
+        padding: 1.4em;
+    }
+
+    .icono_previo i {
+        font-size: 36px;
+    }
+
+    .nombre_inventario,
+    .nombre_categoria {
+        font-size: 11px;
+        padding: 6px;
+    }
+
+    .fecha_creacion {
+        width: 90%;
+        padding: 10px;
+    }
+
+    .fecha_creacion p {
+        font-size: 13px;
+    }
+
+    #texto_previo {
+        font-size: 22px;
+        padding: 0 0.5em;
+    }
+
+    #regresar_menu {
+        width: 90%;
+        padding: 0.8em;
+    }
 }
 
-button:hover{
-    background-color: #3e5c93;
-    transform: translateY(-6px); /*efecto de elevacion al pasar el mouse*/
-
-}

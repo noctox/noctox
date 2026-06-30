@@ -39,7 +39,7 @@
     if(usuarios[usuario] && usuarios[usuario] === contraseña){
       alert("Inicio de sesión exitoso ");
       // Abrimos la página del menú de inventario en una nueva pestaña
-      window.open("menu/menuInventario.html", "_blank");
+       window.location.href ="menu/menuInventario.html";
     } else {
       alert("Usuario o contraseña incorrectos ");
     }
